@@ -78,3 +78,70 @@
    vertical_velocity: ???
 }
 ```
+# Notifications
+## Apogee
+* Name: EVENT_APOGEE
+* Code: 16
+* Data:
+```
+{
+    altitude: int32_t *
+}
+*: Represented in units of 1/100th (for example, 215 represents 2.15)
+```
+## Main parachute fired
+* Name: EVENT_MAIN_FIRED
+* Code: 17
+* Data:
+```
+{
+    altitude: int32_t *
+}
+*: Represented in units of 1/100th (for example, 215 represents 2.15)
+```
+## Pilot/drogue parachute fired
+* Name: EVENT_DROGUE_FIRED, EVENT_PILOT_FIRED
+* Code: 18
+* Data:
+```
+{
+    altitude: int32_t *
+}
+*: Represented in units of 1/100th (for example, 215 represents 2.15)
+```
+## Sensor initialization successful
+* Name: EVENT_SENSOR_INIT
+* Code: 19
+* Data: `uint8_t //ID of the sensor`
+## Liftoff
+* Name: EVENT_LIFTOFF
+* Code: 20
+* Data:
+```
+{
+    altitude: int32_t *
+}
+*: Represented in units of 1/100th (for example, 215 represents 2.15)
+```
+## Supersonic started
+* Name: EVENT_SUPERSONIC_STARTED
+* Code: 21
+* Data:
+```
+{
+    altitude: int32_t, *
+    velocity: ???
+}
+*: Represented in units of 1/100th (for example, 215 represents 2.15)
+```
+## Supersonic ended
+* Name: EVENT_SUPERSONIC_ENDED
+* Code: 22
+* Data:
+```
+{
+    altitude: int32_t, *
+    velocity: ???
+}
+*: Represented in units of 1/100th (for example, 215 represents 2.15)
+```
