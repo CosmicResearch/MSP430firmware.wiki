@@ -1,3 +1,5 @@
+Data is always passed to the Listeners (Middleware, Printer & Actuator) as a void pointer `void*`. 
+
 # Sensor readings & filters
 
 ## GPS readings
