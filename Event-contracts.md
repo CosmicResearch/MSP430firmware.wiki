@@ -6,7 +6,7 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 
 * Name: EVENT_READ_GPS
 * Code: 1
-* Data:
+* Data: `gps_data_t*`, can be included from `GPS.h`
 ```
 {
     altitude: int32_t, *
@@ -24,7 +24,7 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 
 * Name: EVENT_READ_ACCELEROMETER
 * Code: 2
-* Data:
+* Data: `adxl377_data_t*`, can be included from `Accelerometer.h`
 ```
 {
     _chanx: int16_t,
@@ -36,7 +36,7 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 
 * Name: EVENT_READ_MAGNETOMETER
 * Code: 3
-* Data:
+* Data: `lsm9ds0_data_t*`, can be included from `Magnetometer.h`
 ```
 {
     x: int16_t,
@@ -48,7 +48,7 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 
 * Name: EVENT_READ_GYROSCOPE
 * Code: 4
-* Data:
+* Data: `lsm9ds0gyro_data_t*`, can be included from `Gyroscope.h`
 ```
 {
     x: int16_t,
@@ -60,7 +60,7 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 
 * Name: EVENT_READ_BAROMETER
 * Code: 5
-* Data:
+* Data: `bmp280_data_t*`, can be included from `Barometer.h`
 ```
 {
     pressure: int32_t,
@@ -73,7 +73,7 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 
 * Name: EVENT_READ_KALMAN
 * Code: 6
-* Data:
+* Data: `???*`
 ```
 {
    altitude: ???
@@ -84,7 +84,7 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 ## Apogee
 * Name: EVENT_APOGEE
 * Code: 16
-* Data:
+* Data: `???*`
 ```
 {
     altitude: int32_t *
@@ -94,7 +94,7 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 ## Main parachute fired
 * Name: EVENT_MAIN_FIRED
 * Code: 17
-* Data:
+* Data: `???*`
 ```
 {
     altitude: int32_t *
@@ -104,7 +104,7 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 ## Pilot/drogue parachute fired
 * Name: EVENT_DROGUE_FIRED, EVENT_PILOT_FIRED
 * Code: 18
-* Data:
+* Data: `???*`
 ```
 {
     altitude: int32_t *
@@ -114,11 +114,11 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 ## Sensor initialization successful
 * Name: EVENT_SENSOR_INIT
 * Code: 19
-* Data: `uint8_t //ID of the sensor`
+* Data: `uint8_t` representing the UID of the sensor
 ## Liftoff
 * Name: EVENT_LIFTOFF
 * Code: 20
-* Data:
+* Data: `???*`
 ```
 {
     altitude: int32_t *
@@ -128,7 +128,7 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 ## Supersonic started
 * Name: EVENT_SUPERSONIC_STARTED
 * Code: 21
-* Data:
+* Data: `???*`
 ```
 {
     altitude: int32_t, *
@@ -139,7 +139,7 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 ## Supersonic ended
 * Name: EVENT_SUPERSONIC_ENDED
 * Code: 22
-* Data:
+* Data: `???*`
 ```
 {
     altitude: int32_t, *
@@ -151,7 +151,7 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 ## Error initializing a sensor
 * Name: EVENT_ERROR_SENSOR_INIT
 * Code: 33
-* Data: `uint8_t` representing the sensor id
+* Data: `uint8_t` representing the sensor UID
 ## Error initializing a Printer
 * Name: EVENT_ERROR_PRINTER_INIT
 * Code: 34
@@ -167,11 +167,11 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 ## Error reading a sensor
 * Name: EVENT_ERROR_SENSOR_READ
 * Code: 37
-* Data: `uint8_t` representing the sensor id
+* Data: `uint8_t` representing the sensor UID
 ## Error opening the Pilot/Drogue
 * Name: EVENT_ERROR_PILOT
 * Code: 38
-* Data:
+* Data: `???*`
 ```
 {
     altitude: int32_t *
@@ -181,7 +181,7 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 ## Error opening the Main
 * Name: EVENT_ERROR_MAIN
 * Code: 39
-* Data:
+* Data: `???*`
 ```
 {
    altitude: ???
