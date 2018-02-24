@@ -147,3 +147,53 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 }
 *: Represented in units of 1/100th (for example, 215 represents 2.15)
 ```
+# Errors
+## Error initializing a sensor
+* Name: EVENT_ERROR_SENSOR_INIT
+* Code: 33
+* Data: `uint8_t` representing the sensor id
+## Error initializing a Printer
+* Name: EVENT_ERROR_PRINTER_INIT
+* Code: 34
+* Data: `Printer*`, a pointer to the Printer that could not be initialized
+## Error initializing an Actuator
+* Name: EVENT_ERROR_ACTUATOR_INIT
+* Code: 35
+* Data: `Actuator*`, a pointer to the Actuator that could not be initialized
+## Error initializing a Middleware
+* Name: EVENT_ERROR_MIDDLEWARE_INIT
+* Code: 36
+* Data: `Middleware*`, a pointer to the Middleware that could not be initialized
+## Error reading a sensor
+* Name: EVENT_ERROR_SENSOR_READ
+* Code: 37
+* Data: `uint8_t` representing the sensor id
+## Error opening the Pilot/Drogue
+* Name: EVENT_ERROR_PILOT
+* Code: 38
+* Data:
+```
+{
+    altitude: int32_t *
+}
+*: Represented in units of 1/100th (for example, 215 represents 2.15)
+```
+## Error opening the Main
+* Name: EVENT_ERROR_MAIN
+* Code: 39
+* Data:
+```
+{
+   altitude: ???
+   vertical_velocity: ??? *
+}
+*: This data isn't reliable during the descending of the rocket
+```
+# Sensors UIDs
+| Sensor        | UID           | Name  |
+| ------------- |:-------------:| -----:|
+| GPS      | 0 | SENSOR_GPS |
+| Accelerometer      | 1      |   SENSOR_ACCELEROMETER |
+| Gyroscope | 2      |    SENSOR_GYROSCOPE |
+| Magnetometer | 3 | SENSOR_MAGNETOMETER |
+| Barometer | 4 | SENSOR_BAROMETER |
