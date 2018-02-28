@@ -48,7 +48,7 @@ _chanx, _chany, _chanz: g's in every axis. Represented in units of 0.1g. 1g ≃ 
     y: int16_t,
     z: int16_t
 }
-x, y, z: Gauss in every axis.
+x, y, z: mGauss in every axis.
 ```
 ## Gyroscope readings
 
