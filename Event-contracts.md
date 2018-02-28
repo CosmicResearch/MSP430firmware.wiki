@@ -1,4 +1,6 @@
-Data is always passed to the Listeners (Middleware, Printer & Actuator) as a void pointer `void*`. 
+Data is always passed to the Listeners (Middleware, Printer & Actuator) as a void pointer `void*`.
+
+Events codes and names, and sensors UIDs can be included from `events.h`
 
 # Sensor readings & filters
 
@@ -9,16 +11,18 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 * Data: `gps_data_t*`, can be included from `GPS.h`
 ```
 {
-    altitude: int32_t, *
-    latitude: uint32_t, **
-    longitude: uint32_t, **
+    altitude: int32_t,
+    latitude: uint32_t,
+    longitude: uint32_t,
     latitudeChar: char,
     longitudeChar: char,
-    fix: uint8_t ***
+    fix: uint8_t
 }
-*: Represented in units of 1/100th (for example, 215 represents 2.15)
-**: Represented in units of 1/1000000th
-***: Represents a boolean value, 0 is false, otherwise true
+altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2.15). If altitude == -1, altitude is invalid.
+latitude, longitude: Coordinates in decimal degrees (DD) format. Represented in units of 1/1000000th
+latitudeChar: Represents the direction 'N' or 'S' of the coordinates, if represented in DMS format (Degree, Minute, Second)
+longitudeChar: Represents the direction 'W' or 'E' of the coordinates, if represented in DMS format (Degree, Minute, Second)
+fix: Represents a boolean value, 0 is false, otherwise true. If false, the rest of the data should be considered invalid.
 ```
 ## Accelerometer readings
 
@@ -31,6 +35,7 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
     _chany: int16_t,
     _chanz: int16_t
 }
+_chanx, _chany, _chanz: g's in every axis. Represented in units of 0.1g. 1g ≃ 9.80665 m/s^2.
 ```
 ## Magnetometer readings
 
@@ -43,6 +48,7 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
     y: int16_t,
     z: int16_t
 }
+x, y, z: Gauss in every axis.
 ```
 ## Gyroscope readings
 
@@ -55,19 +61,22 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
     y: int16_t,
     z: int16_t
 }
+x, y, z: Degrees per second (DPS) in every axis.
 ```
 ## Barometer readings
 
 * Name: EVENT_READ_BAROMETER
 * Code: 5
-* Data: `bmp280_data_t*`, can be included from `Barometer.h`
+* Data: `bmp280_data_comp_t*`, can be included from `Barometer.h`
 ```
 {
-    pressure: int32_t,
-    temperature: int32_t,
-    altitude: int32_t *
+    pressure: float_t,
+    temperature: float_t,
+    altitude: int32_t
 }
-*: Represented in units of 1/100th (for example, 215 represents 2.15)
+altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2.15)
+pressure: Pa. Atmospheric pressure.
+temperature: ºC (Degrees Celsius)
 ```
 ## Kalman readings
 
@@ -76,9 +85,10 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 * Data: `???*`
 ```
 {
-   altitude: ???
+   altitude: int32_t,
    vertical_velocity: ???
 }
+altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2.15)
 ```
 # Notifications
 ## Apogee
@@ -87,9 +97,9 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 * Data: `???*`
 ```
 {
-    altitude: int32_t *
+    altitude: int32_t
 }
-*: Represented in units of 1/100th (for example, 215 represents 2.15)
+altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2.15)
 ```
 ## Main parachute fired
 * Name: EVENT_MAIN_FIRED
@@ -97,9 +107,9 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 * Data: `???*`
 ```
 {
-    altitude: int32_t *
+    altitude: int32_t
 }
-*: Represented in units of 1/100th (for example, 215 represents 2.15)
+altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2.15)
 ```
 ## Pilot/drogue parachute fired
 * Name: EVENT_DROGUE_FIRED, EVENT_PILOT_FIRED
@@ -107,9 +117,9 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 * Data: `???*`
 ```
 {
-    altitude: int32_t *
+    altitude: int32_t
 }
-*: Represented in units of 1/100th (for example, 215 represents 2.15)
+altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2.15)
 ```
 ## Sensor initialization successful
 * Name: EVENT_SENSOR_INIT
@@ -121,9 +131,9 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 * Data: `???*`
 ```
 {
-    altitude: int32_t *
+    altitude: int32_t
 }
-*: Represented in units of 1/100th (for example, 215 represents 2.15)
+altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2.15)
 ```
 ## Supersonic started
 * Name: EVENT_SUPERSONIC_STARTED
@@ -131,10 +141,11 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 * Data: `???*`
 ```
 {
-    altitude: int32_t, *
+    altitude: int32_t,
     velocity: ???
 }
-*: Represented in units of 1/100th (for example, 215 represents 2.15)
+altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2.15)
+velocity: m/s
 ```
 ## Supersonic ended
 * Name: EVENT_SUPERSONIC_ENDED
@@ -142,10 +153,11 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 * Data: `???*`
 ```
 {
-    altitude: int32_t, *
+    altitude: int32_t,
     velocity: ???
 }
-*: Represented in units of 1/100th (for example, 215 represents 2.15)
+altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2.15)
+velocity: m/s
 ```
 # Errors
 ## Error initializing a sensor
@@ -174,9 +186,9 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 * Data: `???*`
 ```
 {
-    altitude: int32_t *
+    altitude: int32_t
 }
-*: Represented in units of 1/100th (for example, 215 represents 2.15)
+altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2.15)
 ```
 ## Error opening the Main
 * Name: EVENT_ERROR_MAIN
@@ -184,10 +196,11 @@ Data is always passed to the Listeners (Middleware, Printer & Actuator) as a voi
 * Data: `???*`
 ```
 {
-   altitude: ???
-   vertical_velocity: ??? *
+   altitude: int32_t,
+   velocity: ??? *
 }
-*: This data isn't reliable during the descending of the rocket
+altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2.15)
+velocity: m/s. This data might not be reliable during the descending of the rocket
 ```
 # Sensors UIDs
 | Sensor        | UID           | Name  |
