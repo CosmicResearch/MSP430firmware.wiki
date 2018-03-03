@@ -82,44 +82,59 @@ temperature: ºC (Degrees Celsius)
 
 * Name: EVENT_READ_KALMAN
 * Code: 6
-* Data: `???*`
+* Data: `kalman_data_t*`, can be included from `Kalman.h`
 ```
 {
    altitude: int32_t,
-   vertical_velocity: ???
+   velocity: float_t,
+   type: kalman_type_t
 }
 altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2.15)
+velocity: m/s. Represents the vertical velocity.
+type: Type of Kalman reading. dualP has both altitude and velocity readings, singleP has only altitude readings.
 ```
 # Notifications
 ## Apogee
 * Name: EVENT_APOGEE
 * Code: 16
-* Data: `???*`
+* Data: `kalman_data_t*`, can be included from `Kalman.h`
 ```
 {
-    altitude: int32_t
+   altitude: int32_t,
+   velocity: float_t,
+   type: kalman_type_t
 }
 altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2.15)
+velocity: m/s. Represents the vertical velocity.
+type: Type of Kalman reading. dualP has both altitude and velocity readings, singleP has only altitude readings.
 ```
 ## Main parachute fired
 * Name: EVENT_MAIN_FIRED
 * Code: 17
-* Data: `???*`
+* Data: `kalman_data_t*`, can be included from `Kalman.h`
 ```
 {
-    altitude: int32_t
+   altitude: int32_t,
+   velocity: float_t,
+   type: kalman_type_t
 }
 altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2.15)
+velocity: m/s. Represents the vertical velocity.
+type: Type of Kalman reading. dualP has both altitude and velocity readings, singleP has only altitude readings.
 ```
 ## Pilot/drogue parachute fired
 * Name: EVENT_DROGUE_FIRED, EVENT_PILOT_FIRED
 * Code: 18
-* Data: `???*`
+* Data: `kalman_data_t*`, can be included from `Kalman.h`
 ```
 {
-    altitude: int32_t
+   altitude: int32_t,
+   velocity: float_t,
+   type: kalman_type_t
 }
 altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2.15)
+velocity: m/s. Represents the vertical velocity.
+type: Type of Kalman reading. dualP has both altitude and velocity readings, singleP has only altitude readings.
 ```
 ## Sensor initialization successful
 * Name: EVENT_SENSOR_INIT
@@ -128,36 +143,44 @@ altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2
 ## Liftoff
 * Name: EVENT_LIFTOFF
 * Code: 20
-* Data: `???*`
+* Data: `kalman_data_t*`, can be included from `Kalman.h`
 ```
 {
-    altitude: int32_t
+   altitude: int32_t,
+   velocity: float_t,
+   type: kalman_type_t
 }
 altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2.15)
+velocity: m/s. Represents the vertical velocity.
+type: Type of Kalman reading. dualP has both altitude and velocity readings, singleP has only altitude readings.
 ```
 ## Supersonic started
 * Name: EVENT_SUPERSONIC_STARTED
 * Code: 21
-* Data: `???*`
+* Data: `kalman_data_t*`, can be included from `Kalman.h`
 ```
 {
-    altitude: int32_t,
-    velocity: ???
+   altitude: int32_t,
+   velocity: float_t,
+   type: kalman_type_t
 }
 altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2.15)
-velocity: m/s
+velocity: m/s. Represents the vertical velocity.
+type: Type of Kalman reading. dualP has both altitude and velocity readings, singleP has only altitude readings.
 ```
 ## Supersonic ended
 * Name: EVENT_SUPERSONIC_ENDED
 * Code: 22
-* Data: `???*`
+* Data: `kalman_data_t*`, can be included from `Kalman.h`
 ```
 {
-    altitude: int32_t,
-    velocity: ???
+   altitude: int32_t,
+   velocity: float_t,
+   type: kalman_type_t
 }
 altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2.15)
-velocity: m/s
+velocity: m/s. Represents the vertical velocity.
+type: Type of Kalman reading. dualP has both altitude and velocity readings, singleP has only altitude readings.
 ```
 # Errors
 ## Error initializing a sensor
@@ -183,24 +206,30 @@ velocity: m/s
 ## Error opening the Pilot/Drogue
 * Name: EVENT_ERROR_PILOT
 * Code: 38
-* Data: `???*`
+* Data: `kalman_data_t*`, can be included from `Kalman.h`
 ```
 {
-    altitude: int32_t
+   altitude: int32_t,
+   velocity: float_t,
+   type: kalman_type_t
 }
 altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2.15)
+velocity: m/s. Represents the vertical velocity.
+type: Type of Kalman reading. dualP has both altitude and velocity readings, singleP has only altitude readings.
 ```
 ## Error opening the Main
 * Name: EVENT_ERROR_MAIN
 * Code: 39
-* Data: `???*`
+* Data: `kalman_data_t*`, can be included from `Kalman.h`
 ```
 {
    altitude: int32_t,
-   velocity: ??? *
+   velocity: float_t,
+   type: kalman_type_t
 }
 altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2.15)
-velocity: m/s. This data might not be reliable during the descending of the rocket
+velocity: m/s. Represents the vertical velocity.
+type: Type of Kalman reading. dualP has both altitude and velocity readings, singleP has only altitude readings.
 ```
 # Sensors UIDs
 | Sensor        | UID           | Name  |
