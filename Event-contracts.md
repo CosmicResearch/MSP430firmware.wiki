@@ -93,6 +93,18 @@ altitude: Meters. Represented in units of 1/100th (for example, 215 represents 2
 velocity: m/s. Represents the vertical velocity.
 type: Type of Kalman reading. dualP has both altitude and velocity readings, singleP has only altitude readings.
 ```
+
+## Orientation (sensor fusion) readings
+* Name: EVENT_READ_ORIENTATION
+* Code: 7
+* Data: `sensfusion_data_t*`, can be included from `SensorFusion.h`
+```
+{
+   pitch: float_t;
+   roll: float_t;
+   yaw: float_t;
+}
+```
 # Notifications
 ## Apogee
 * Name: EVENT_APOGEE
